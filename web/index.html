@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Streaming & Async AI Observability Demo</title>
+    <link rel="stylesheet" href="/styles.css?v=md3" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Streaming & Async AI Observability</h1>
+          <p>Demo SSE Chat Stream, abort, async task queue và metrics lifecycle.</p>
+        </div>
+        <div class="status-pill" id="healthStatus">Checking</div>
+      </header>
+
+      <nav class="tabs" aria-label="Demo tabs">
+        <button class="tab active" data-tab="chat">Chat Stream</button>
+        <button class="tab" data-tab="tasks">Async Task</button>
+      </nav>
+
+      <section class="tab-panel active" id="chatPanel">
+        <div class="workspace-grid">
+          <section class="surface chat-surface">
+            <div class="section-title">
+              <h2>SSE Chat Stream</h2>
+              <span>Realtime conversation</span>
+            </div>
+            <div class="chat-thread" id="chatThread" aria-live="polite">
+              <div class="chat-empty" id="chatEmpty">Nhập câu hỏi đầu tiên để bắt đầu phiên chat stream.</div>
+            </div>
+            <form id="chatForm" class="chat-composer">
+              <label class="sr-only" for="chatPrompt">Prompt</label>
+              <textarea id="chatPrompt" rows="2" placeholder="Nhập câu hỏi...">Hãy phân tích kiến trúc AI Gateway trong doanh nghiệp và giải thích vì sao streaming response quan trọng.</textarea>
+              <div class="actions">
+                <button class="primary" type="submit" id="sendButton">Send</button>
+                <button class="danger" type="button" id="stopButton" disabled>Stop Generation</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="surface xray">
+            <div class="section-title">
+              <h2>X-Ray</h2>
+              <span>SSE lifecycle metrics</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric-card">
+                <span>TTFT</span>
+                <strong id="ttft">--</strong>
+              </div>
+              <div class="metric-card">
+                <span>Total Time</span>
+                <strong id="totalTime">--</strong>
+              </div>
+              <div class="metric-card">
+                <span>Tokens</span>
+                <strong id="tokenCount">0</strong>
+              </div>
+              <div class="metric-card">
+                <span>Speed</span>
+                <strong id="tokensPerSecond">--</strong>
+              </div>
+            </div>
+            <div class="timeline" id="chatTimeline"></div>
+            <div class="notice hidden" id="abortNotice"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tasksPanel">
+        <div class="workspace-grid">
+          <section class="surface">
+            <div class="section-title">
+              <h2>Async Task Queue</h2>
+              <span>Redis Streams consumer group</span>
+            </div>
+            <form id="taskForm" class="stack">
+              <label for="taskPrompt">Task prompt</label>
+              <textarea id="taskPrompt" rows="5">Phân tích rủi ro vận hành khi triển khai AI service bất đồng bộ trong hệ thống web services.</textarea>
+              <div class="actions">
+                <button class="primary" type="submit">Submit Task</button>
+                <button class="secondary" type="button" id="submitBurst">Submit 3 Tasks</button>
+              </div>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Task ID</th>
+                    <th>Status</th>
+                    <th>Progress</th>
+                    <th>Queue</th>
+                    <th>Exec</th>
+                    <th>Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="taskRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="surface xray">
+            <div class="section-title">
+              <h2>Task Metrics</h2>
+              <span>Queue and worker timeline</span>
+            </div>
+            <div id="taskDetail" class="empty-state">Chọn một task để xem lifecycle metrics.</div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js?v=md3"></script>
+  </body>
+</html>

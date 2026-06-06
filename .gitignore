@@ -1,0 +1,4 @@
+.env
+web-services-demo
+*.log
+*.pid
